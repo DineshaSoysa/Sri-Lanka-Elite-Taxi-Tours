@@ -21,35 +21,38 @@ Passengers: ${passengers}`;
   };
 
   return (
-    <section className="py-16 bg-[#f7f9fc]">
+    <section className="py-16 bg-[var(--bg-main)]">
       <div className="max-w-5xl mx-auto px-5">
 
         {/* Header */}
         <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-semibold text-[#0b1e3a]">
+          <h2 className="text-2xl md:text-3xl font-semibold text-[var(--text-primary)]">
             Quick Booking
           </h2>
-          <p className="text-gray-500 mt-2">
+
+          <p className="text-[var(--text-secondary)] mt-2">
             Get a quick quote and confirm your ride instantly
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
-            <div className="flex gap-2 mb-6 justify-center">
-    <button className="bg-[#0b1e3a] text-white px-5 py-2 rounded-lg text-sm md:text-base">
-      Transfers
-    </button>
+        <div className="bg-[var(--card-bg)] rounded-2xl shadow-md border border-gray-100 p-6 md:p-8">
 
-    
+          {/* Tabs */}
+          <div className="flex gap-2 mb-6 justify-center">
 
-<Link
-  href="/tours"
-  className="bg-gray-200 px-5 py-2 rounded-lg hover:bg-gray-300 inline-block"
->
-  Tours
-</Link>
-  </div>
+            <button className="bg-[var(--primary)] text-white px-5 py-2 rounded-lg text-sm md:text-base">
+              Transfers
+            </button>
+
+            <Link
+              href="/tours"
+              className="bg-gray-100 text-[var(--text-secondary)] px-5 py-2 rounded-lg hover:bg-gray-200 transition"
+            >
+              Tours
+            </Link>
+
+          </div>
 
           {/* Inputs */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -59,7 +62,7 @@ Passengers: ${passengers}`;
               placeholder="Pickup location"
               value={pickup}
               onChange={(e) => setPickup(e.target.value)}
-              className="border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7ea4c4]"
+              className="border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition"
             />
 
             <input
@@ -67,20 +70,20 @@ Passengers: ${passengers}`;
               placeholder="Drop location"
               value={drop}
               onChange={(e) => setDrop(e.target.value)}
-              className="border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7ea4c4]"
+              className="border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition"
             />
 
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7ea4c4]"
+              className="border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition"
             />
 
             <select
               value={passengers}
               onChange={(e) => setPassengers(e.target.value)}
-              className="border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7ea4c4]"
+              className="border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition"
             >
               <option>1-2</option>
               <option>3-4</option>
@@ -90,11 +93,11 @@ Passengers: ${passengers}`;
 
           </div>
 
-          {/* Button */}
+          {/* CTA */}
           <div className="mt-6 text-center">
             <button
               onClick={handleSubmit}
-              className="bg-[#0b1e3a] hover:bg-[#132b50] text-white px-8 py-3 rounded-lg font-medium transition"
+              className="bg-[var(--accent)] text-black px-8 py-3 rounded-lg font-medium hover:opacity-90 transition"
             >
               Get Price on WhatsApp
             </button>

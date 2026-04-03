@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-[#0b1e3a] text-gray-300 pt-16 pb-8 px-6">
+    <footer className="bg-[var(--primary)] text-[var(--text-muted)] pt-16 pb-8 px-6">
 
       <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
 
@@ -9,16 +9,17 @@ export default function Footer() {
           <h2 className="text-white text-xl font-semibold">
             SriLanka Rides
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-gray-400">
+
+          <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
             Private driver tours, airport transfers, and vehicle rentals across Sri Lanka.
             Travel comfortably with trusted local drivers.
           </p>
 
           {/* Social */}
-          <div className="flex gap-4 mt-6">
-            <a href="#" className="hover:text-white">Facebook</a>
-            <a href="#" className="hover:text-white">Instagram</a>
-            <a href="#" className="hover:text-white">WhatsApp</a>
+          <div className="flex gap-4 mt-6 text-sm">
+            <a href="#" className="hover:text-white transition">Facebook</a>
+            <a href="#" className="hover:text-white transition">Instagram</a>
+            <a href="#" className="hover:text-white transition">WhatsApp</a>
           </div>
         </div>
 
@@ -26,10 +27,10 @@ export default function Footer() {
         <div>
           <h3 className="text-white font-medium mb-4">Quick Links</h3>
           <ul className="space-y-3 text-sm">
-            <li><a href="#" className="hover:text-white">Tours</a></li>
-            <li><a href="#" className="hover:text-white">Vehicles</a></li>
-            <li><a href="#" className="hover:text-white">Drivers</a></li>
-            <li><a href="#" className="hover:text-white">Pricing</a></li>
+            <li><a href="#" className="hover:text-white transition">Tours</a></li>
+            <li><a href="#" className="hover:text-white transition">Vehicles</a></li>
+            <li><a href="#" className="hover:text-white transition">Drivers</a></li>
+            <li><a href="#" className="hover:text-white transition">Pricing</a></li>
           </ul>
         </div>
 
@@ -57,7 +58,8 @@ export default function Footer() {
           <a
             href="https://wa.me/94766940563"
             target="_blank"
-            className="inline-block mt-5 bg-[#7ea4c4] text-black px-5 py-2 rounded-md text-sm font-medium hover:bg-[#6b93b3] transition"
+            rel="noopener noreferrer"
+            className="inline-block mt-5 bg-[var(--accent)] text-black px-5 py-2 rounded-md text-sm font-medium hover:opacity-90 transition"
           >
             Chat on WhatsApp
           </a>
@@ -66,7 +68,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom */}
-      <div className="border-t border-gray-700 mt-12 pt-6 text-center text-sm text-gray-500">
+      <div className="border-t border-white/10 mt-12 pt-6 text-center text-sm text-[var(--text-muted)]">
         © {new Date().getFullYear()} SriLanka Rides. All rights reserved.
       </div>
 

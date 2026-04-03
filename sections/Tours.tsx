@@ -2,8 +2,16 @@
 
 import { useRef, useState, useEffect } from "react";
 import { getTours } from "@/lib/getTours";
+import { urlFor } from "@/lib/sanityImage";
+import Link from "next/link";
 
-export default function Tours() {
+export default function Tours({
+  mode = "slider",
+  limit,
+}: {
+  mode?: "slider" | "grid";
+  limit?: number;
+}) {
   const sliderRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
   const [tours, setTours] = useState<any[]>([]);
@@ -11,132 +19,178 @@ export default function Tours() {
   useEffect(() => {
     async function loadTours() {
       const data = await getTours();
-      setTours(data);
+      setTours(data || []);
     }
     loadTours();
   }, []);
 
+  const displayTours = limit ? tours.slice(0, limit) : tours;
+
   const scroll = (dir: "left" | "right") => {
     if (!sliderRef.current) return;
 
-    const cardWidth = 340;
-
     sliderRef.current.scrollBy({
-      left: dir === "right" ? cardWidth : -cardWidth,
+      left: dir === "right" ? 340 : -340,
       behavior: "smooth",
     });
   };
 
   return (
-    <section className="py-20 bg-white">
-      <div className="w-full px-10">
-
+    <section className="py-16 bg-white">
+      <div
+        className={
+          mode === "grid"
+            ? "max-w-[1200px] mx-auto px-6"
+            : "w-full px-10"
+        }
+      >
         {/* Header */}
-        <div className="flex justify-between items-end mb-10">
-          <div>
-            <h2 className="text-3xl font-bold text-[#0b1e3a]">
-              Popular Tours
-            </h2>
-            <p className="text-gray-500 mt-2">
-              Discover our most requested itineraries.
-            </p>
-          </div>
-
-          <button className="text-[#0b1e3a] text-sm font-medium hover:underline">
-            View all tours →
-          </button>
+        <div className="mb-10">
+          <h2 className="text-2xl font-semibold text-[#0b1e3a]">
+            Popular Tours
+          </h2>
+          <p className="text-gray-500 mt-1">
+            Discover our most requested itineraries
+          </p>
         </div>
 
-        {/* Slider */}
-        <div
-          className="relative"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-        >
-
-          {/* Arrows */}
-          {tours.length > 4 && (
-  <>
-    <button
-      onClick={() => scroll("left")}
-      className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow p-3 rounded-full transition ${
-        hovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-      }`}
-    >
-      ‹
-    </button>
-
-    <button
-      onClick={() => scroll("right")}
-      className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow p-3 rounded-full transition ${
-        hovered ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
-      }`}
-    >
-      ›
-    </button>
-  </>
-)}
-
-          {/* Cards */}
-          <div
-            ref={sliderRef}
-            className="flex gap-8 overflow-x-auto scroll-smooth no-scrollbar px-1 snap-x snap-mandatory"
-          >
-            {tours.map((tour, i) => (
-              <div
-                key={i}
-                className="min-w-[320px] snap-start rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition duration-300"
+        {/* ================= GRID ================= */}
+        {mode === "grid" && (
+          <div className="grid md:grid-cols-3 gap-8 items-stretch">
+            {displayTours.map((tour) => (
+              <Link
+                key={tour.slug?.current}
+                href={`/tours/${tour.slug?.current}`}
               >
+                <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col h-full cursor-pointer">
+                  
+                  {/* Image */}
+                  <div className="relative">
+                    {tour.mainImage && (
+                      <img
+                        src={urlFor(tour.mainImage).url()}
+                        className="h-52 w-full object-cover"
+                      />
+                    )}
 
-                {/* Image */}
-                <div className="relative overflow-hidden">
-                  <img
-                    src={tour.imageUrl}
-                    className="h-60 w-full object-cover hover:scale-105 transition duration-500"
-                  />
-
-                  {/* Price */}
-                  <div className="absolute top-4 left-4 bg-white text-[#0b1e3a] text-sm px-3 py-1 rounded-full shadow">
-                    From LKR {tour.price}
+                    <div className="absolute top-3 left-3 bg-black/70 text-white text-xs px-3 py-1 rounded-full">
+                      {tour.location}
+                    </div>
                   </div>
 
-                  {/* Wishlist */}
-                  <div className="absolute top-4 right-4 bg-white/90 p-2 rounded-full">
-                    ❤️
-                  </div>
+                  {/* Content */}
+                  <div className="p-5 flex flex-col flex-grow">
+                    <h3 className="text-lg font-semibold text-[#0b1e3a]">
+                      {tour.title}
+                    </h3>
 
-                  {/* Days */}
-                  <div className="absolute bottom-4 right-4 text-white text-sm">
-                    {tour.duration}
+                    <p className="text-sm text-gray-500 mt-1">
+                      {tour.duration} days • Flexible itinerary
+                    </p>
+
+                    <div className="flex justify-between items-center mt-auto">
+                      <span className="text-lg font-bold text-[#0b1e3a]">
+                        ${tour.price}
+                      </span>
+
+                      {/* FIXED BUTTON */}
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation(); // 🔥 important
+                          const msg = `Hi, I'm interested in ${tour.title}`;
+                          window.open(
+                            `https://wa.me/94766940563?text=${encodeURIComponent(msg)}`
+                          );
+                        }}
+                        className="bg-[#0b1e3a] text-white px-4 py-1 rounded-full text-sm"
+                      >
+                        Chat
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                {/* Content */}
-                <div className="p-5">
-                  <h3 className="font-semibold text-lg text-[#0b1e3a]">
-                    {tour.name}
-                  </h3>
-
-                  <div className="flex items-center gap-2 mt-2 text-sm">
-                    <span className="text-yellow-500">★</span>
-                    <span className="font-medium">4.8</span>
-                    <span className="text-gray-500">(120 reviews)</span>
-                  </div>
-
-                  <p className="text-sm text-gray-500 mt-2">
-                    Private driver • Flexible itinerary • Comfortable ride
-                  </p>
-
-                  <button className="mt-4 text-sm font-medium text-[#0b1e3a] border-b border-transparent hover:border-[#0b1e3a]">
-                    View Details →
-                  </button>
-                </div>
-
-              </div>
+              </Link>
             ))}
           </div>
+        )}
 
-        </div>
+        {/* ================= SLIDER ================= */}
+        {mode === "slider" && (
+          <div
+            className="relative"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+          >
+            {displayTours.length > 4 && (
+              <>
+                <button
+                  onClick={() => scroll("left")}
+                  className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow p-3 rounded-full transition ${
+                    hovered ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  ‹
+                </button>
+
+                <button
+                  onClick={() => scroll("right")}
+                  className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow p-3 rounded-full transition ${
+                    hovered ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  ›
+                </button>
+              </>
+            )}
+
+            <div
+              ref={sliderRef}
+              className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar px-1 snap-x snap-mandatory"
+            >
+              {displayTours.map((tour) => (
+                <Link
+                  key={tour.slug?.current}
+                  href={`/tours/${tour.slug?.current}`}
+                >
+                  <div className="min-w-[300px] h-[420px] snap-start rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition duration-300 flex flex-col cursor-pointer">
+
+                    {/* Image */}
+                    <div className="relative">
+                      {tour.mainImage && (
+                        <img
+                          src={urlFor(tour.mainImage).url()}
+                          className="h-52 w-full object-cover"
+                        />
+                      )}
+
+                      <div className="absolute top-4 left-4 bg-white text-[#0b1e3a] text-sm px-3 py-1 rounded-full shadow">
+                        ${tour.price}
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-5 flex flex-col flex-grow">
+                      <h3 className="font-semibold text-lg text-[#0b1e3a] line-clamp-2">
+                        {tour.title}
+                      </h3>
+
+                      <p className="text-sm text-gray-500 mt-2">
+                        {tour.duration} days • Flexible itinerary
+                      </p>
+
+                      <div className="mt-auto">
+                        <span className="text-sm font-medium text-[#0b1e3a]">
+                          View Details →
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
