@@ -1,59 +1,77 @@
+
+const features = [
+  {
+    icon: "♧",
+    title: "Safe & Reliable",
+    description:
+      "Professional, vetted drivers with years of experience on Sri Lankan roads.",
+  },
+  {
+    icon: "▦",
+    title: "Flexible Schedules",
+    description:
+      "Travel at your own pace with customised journeys and convenient timings.",
+  },
+  {
+    icon: "◇",
+    title: "Fair Pricing",
+    description:
+      "Transparent and competitive rates with no hidden fees.",
+  },
+  {
+    icon: "✿",
+    title: "Local Expertise",
+    description:
+      "Friendly, knowledgeable drivers who know Sri Lanka best.",
+  },
+];
+
 export default function Features() {
   return (
-    <section className="py-20 bg-[#e6eef5]">
-      
-      <div className="max-w-6xl mx-auto px-6 text-center">
+    <section className="bg-[#fbfaf7] py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
 
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-[#0b1e3a]">
-          Why Travel With Us
-        </h2>
+        <div className="mb-10 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#b38a32]">
+            Our Promise
+          </p>
 
-        <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-          We prioritize your safety and comfort above all else, ensuring a seamless
-          journey across our beautiful island.
-        </p>
+          <h2 className="mt-1 font-serif text-2xl font-bold text-[#0b1e3a] md:text-3xl">
+            Why Travel With Us
+          </h2>
 
-        {/* Cards */}
-        <div className="mt-14 grid md:grid-cols-3 gap-8">
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-500">
+            More than just transport — we deliver a safe, flexible and
+            memorable journey across Sri Lanka.
+          </p>
+        </div>
 
-          {/* Card 1 */}
-          <div className="bg-white rounded-xl p-8 shadow-sm">
-            <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#c9a24a]" />
-            <h3 className="text-lg font-semibold text-[#0b1e3a]">
-              Safe & Reliable
-            </h3>
-            <p className="mt-2 text-gray-600">
-              Professional, vetted drivers with years of experience on Sri Lankan roads.
-            </p>
-          </div>
+        {/* Features */}
+        <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:gap-0">
+          {features.map((feature, index) => (
+            <div
+              key={feature.title}
+              className={`px-4 text-center md:px-6 ${
+                index !== 0 ? "md:border-l md:border-[#dfc78f]" : ""
+              }`}
+            >
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f5ecd6] text-2xl text-[#ad842f]">
+                {feature.icon}
+              </div>
 
-          {/* Card 2 */}
-          <div className="bg-white rounded-xl p-8 shadow-sm">
-            <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#c9a24a]" />
-            <h3 className="text-lg font-semibold text-[#0b1e3a]">
-              Flexible Schedule
-            </h3>
-            <p className="mt-2 text-gray-600">
-              Your tour, your way. Stop where you want, when you want, with no rush.
-            </p>
-          </div>
+              <h3 className="text-sm font-bold text-[#0b1e3a] md:text-base">
+                {feature.title}
+              </h3>
 
-          {/* Card 3 */}
-          <div className="bg-white rounded-xl p-8 shadow-sm">
-            <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#c9a24a]" />
-            <h3 className="text-lg font-semibold text-[#0b1e3a]">
-              Fair Pricing
-            </h3>
-            <p className="mt-2 text-gray-600">
-              Transparent rates with no hidden fees. Pay for quality service, nothing else.
-            </p>
-          </div>
-
+              <p className="mx-auto mt-2 max-w-[220px] text-xs leading-relaxed text-slate-500">
+                {feature.description}
+              </p>
+            </div>
+          ))}
         </div>
 
       </div>
-
     </section>
   );
 }

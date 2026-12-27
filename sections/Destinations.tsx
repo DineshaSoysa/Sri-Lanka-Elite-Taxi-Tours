@@ -1,167 +1,134 @@
+
 "use client";
-import { useState } from "react";
 
-const destinations = [
-  { title: "Sigiriya", image: "/hero.png", desc: "Ancient rock fortress." },
-  { title: "Ella", image: "/train.png", desc: "Scenic train rides." },
-  { title: "Negombo", image: "/beach.png", desc: "Relax by the beach." },
-  { title: "Yala", image: "/hero.png", desc: "Wildlife safari." },
-  { title: "Galle", image: "/beach.png", desc: "Colonial coastal city." },
-];
+import { useRef } from "react";
+import Link from "next/link";
 
-export default function Destinations() {
-  const [index, setIndex] = useState(0);
+type Destination = {
+  _id: string;
+  title: string;
+  slug: string;
+  region?: string;
+  shortDescription?: string;
+  imageUrl?: string;
+};
 
-  // Swipe states (mobile)
-  const [startX, setStartX] = useState<number | null>(null);
-  const [currentX, setCurrentX] = useState<number | null>(null);
+export default function Destinations({
+  destinations = [],
+}: {
+  destinations: Destination[];
+}) {
+  const sliderRef = useRef<HTMLDivElement>(null);
 
-  // Desktop navigation (3 cards)
-  const nextDesktop = () => {
-    if (index < destinations.length - 3) setIndex(index + 1);
+  const scroll = (direction: "left" | "right") => {
+    sliderRef.current?.scrollBy({
+      left: direction === "right" ? 400 : -400,
+      behavior: "smooth",
+    });
   };
 
-  const prevDesktop = () => {
-    if (index > 0) setIndex(index - 1);
-  };
-
-  // Mobile navigation (snap)
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setStartX(e.touches[0].clientX);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setCurrentX(e.touches[0].clientX);
-  };
-
-  const handleTouchEnd = () => {
-    if (startX === null || currentX === null) return;
-
-    const diff = startX - currentX;
-
-    if (diff > 50 && index < destinations.length - 1) {
-      setIndex(index + 1);
-    } else if (diff < -50 && index > 0) {
-      setIndex(index - 1);
-    }
-
-    setStartX(null);
-    setCurrentX(null);
-  };
+  if (!destinations.length) return null;
 
   return (
-    <section className="py-16 bg-white overflow-hidden">
-      <div className="px-5 md:px-10">
+    <section className="overflow-hidden bg-white py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
 
-        {/* Header */}
-        <div className="mb-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-semibold text-[#0b1e3a]">
-            Explore Sri Lankan Destinations
+        {/* Heading */}
+        <div className="mb-8 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#b38a32]">
+            Discover Sri Lanka
+          </p>
+
+          <h2 className="mt-1 font-serif text-2xl font-bold text-[#0b1e3a] md:text-3xl">
+            Explore Iconic Destinations
           </h2>
-          <p className="text-gray-500 mt-2 text-sm md:text-base">
-            Discover the most beautiful places across the island
+
+          <p className="mt-2 text-sm text-slate-500">
+            From ancient cities to misty hills and golden beaches,
+            discover the best of Sri Lanka.
           </p>
         </div>
 
-        {/* ================= DESKTOP ================= */}
-        <div className="hidden md:block relative overflow-hidden">
+        {/* Slider */}
+        <div className="relative">
+
+          {/* Desktop arrows */}
+          {destinations.length > 3 && (
+            <>
+              <button
+                type="button"
+                onClick={() => scroll("left")}
+                aria-label="Previous destinations"
+                className="absolute -left-4 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-white p-3 text-xl text-[#0b1e3a] shadow-lg transition hover:bg-[#e9cc82] md:block"
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scroll("right")}
+                aria-label="Next destinations"
+                className="absolute -right-4 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-white p-3 text-xl text-[#0b1e3a] shadow-lg transition hover:bg-[#e9cc82] md:block"
+              >
+                ›
+              </button>
+            </>
+          )}
 
           <div
-            className="flex gap-6 transition-transform duration-500"
-            style={{
-              transform: `translateX(-${index * 33.333}%)`,
-            }}
+            ref={sliderRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 no-scrollbar"
           >
-            {destinations.map((item, i) => (
-              <div
-                key={i}
-                className="min-w-[33.333%] rounded-2xl overflow-hidden shadow-md"
+            {destinations.map((item) => (
+              <Link
+                key={item._id}
+                href={`/destinations/${item.slug}`}
+                className="group relative h-[300px] min-w-[85%] snap-start overflow-hidden rounded-2xl bg-slate-200 shadow-sm sm:min-w-[55%] md:h-[320px] md:min-w-[calc((100%-2rem)/3)]"
               >
-                <div className="relative">
+                {item.imageUrl && (
                   <img
-                    src={item.image}
-                    className="w-full h-[320px] object-cover"
+                    src={item.imageUrl}
+                    alt={item.title}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
                   />
+                )}
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                {/* Image overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07172c]/90 via-[#07172c]/15 to-transparent" />
 
-                  <div className="absolute bottom-5 left-5 text-white">
-                    <h3 className="text-lg font-semibold">{item.title}</h3>
-                    <p className="text-sm">{item.desc}</p>
-                  </div>
+                {/* Content */}
+                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                  {item.region && (
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-[#e9cc82]">
+                      {item.region}
+                    </p>
+                  )}
+
+                  <h3 className="font-serif text-xl font-bold">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/85">
+                    {item.shortDescription}
+                  </p>
+
+                  <span className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#e9cc82] text-lg text-[#0b1e3a] transition group-hover:translate-x-1">
+                    →
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
-
-          {/* Arrows */}
-          <button
-            onClick={prevDesktop}
-            disabled={index === 0}
-            className={`absolute left-0 top-1/2 -translate-y-1/2 p-3 rounded-full text-white
-              ${index === 0 ? "bg-black/20" : "bg-black/50 hover:bg-black/70"}`}
-          >
-            ‹
-          </button>
-
-          <button
-            onClick={nextDesktop}
-            disabled={index >= destinations.length - 3}
-            className={`absolute right-0 top-1/2 -translate-y-1/2 p-3 rounded-full text-white
-              ${index >= destinations.length - 3 ? "bg-black/20" : "bg-black/50 hover:bg-black/70"}`}
-          >
-            ›
-          </button>
-
         </div>
 
-        {/* ================= MOBILE (PEEK + SNAP) ================= */}
-        <div
-          className="md:hidden overflow-hidden"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div
-            className="flex"
-            style={{
-              transform: `translateX(calc(-${index * 85}% + 7.5%))`,
-              transition: "transform 0.4s ease",
-            }}
+        {/* More destinations */}
+        <div className="mt-5 text-center">
+          <Link
+            href="/destinations"
+            className="inline-flex rounded-full border border-[#c9a24a] px-7 py-2.5 text-xs font-semibold text-[#0b1e3a] transition hover:bg-[#c9a24a]"
           >
-            {destinations.map((item, i) => (
-              <div key={i} className="min-w-[85%] px-2">
-                <div className="relative rounded-2xl overflow-hidden shadow-md">
-
-                  <img
-                    src={item.image}
-                    className="w-full h-[300px] object-cover"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-
-                  <div className="absolute bottom-5 left-5 text-white">
-                    <h3 className="text-xl font-semibold">{item.title}</h3>
-                    <p className="text-sm">{item.desc}</p>
-                  </div>
-
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Dots */}
-          <div className="flex justify-center gap-2 mt-4">
-            {destinations.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIndex(i)}
-                className={`w-2.5 h-2.5 rounded-full ${
-                  i === index ? "bg-[#0b1e3a]" : "bg-gray-300"
-                }`}
-              />
-            ))}
-          </div>
+            Explore All Destinations →
+          </Link>
         </div>
 
       </div>

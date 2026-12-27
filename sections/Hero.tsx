@@ -1,24 +1,28 @@
+
 "use client";
+
 import { useEffect, useState } from "react";
 
 export default function Hero() {
   const images = ["/hero.png", "/beach.png", "/train.png"];
+
   const [index, setIndex] = useState(0);
   const [startX, setStartX] = useState<number | null>(null);
 
   const message =
-    "Hi, I’m interested in booking a private tour in Sri Lanka. Can you share details?";
+    "Hi, I'm interested in booking a private tour in Sri Lanka. Can you share the details?";
+
   const whatsappUrl = `https://wa.me/94766310358?text=${encodeURIComponent(
     message
   )}`;
 
-  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
-    }, 4000);
+    }, 5000);
+
     return () => clearInterval(interval);
-  }, []);
+  }, [images.length]);
 
   const nextSlide = () => {
     setIndex((prev) => (prev + 1) % images.length);
@@ -28,13 +32,13 @@ export default function Hero() {
     setIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
-  // Swipe (mobile)
   const handleTouchStart = (e: React.TouchEvent) => {
     setStartX(e.touches[0].clientX);
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!startX) return;
+    if (startX === null) return;
+
     const diff = startX - e.changedTouches[0].clientX;
 
     if (diff > 50) nextSlide();
@@ -45,97 +49,105 @@ export default function Hero() {
 
   return (
     <section
-      className="relative w-full pt-20 h-[65vh] md:h-[75vh] overflow-hidden"
+      className="relative h-[65vh] min-h-[440px] max-h-[680px] w-full overflow-hidden md:h-[72vh]"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Background */}
-      <div className="absolute inset-0">
+      {/* Background slider */}
+      {images.map((image, i) => (
         <img
-          src={images[index]}
-          alt="Sri Lanka"
-          className="w-full h-full object-cover transition-all duration-700"
+          key={image}
+          src={image}
+          alt="Discover Sri Lanka"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            index === i ? "opacity-100" : "opacity-0"
+          }`}
         />
+      ))}
 
-        {/* Overlay */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t md:bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
-      </div>
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07172c]/50 via-[#07172c]/40 to-[#07172c]/70" />
 
-      {/* Content */}
-      <div className="relative z-10 h-full flex items-center px-5 md:px-6 text-white">
-        <div className="max-w-2xl w-full text-center md:text-left">
+      {/* Hero content */}
+      <div className="relative z-10 flex h-full items-center justify-center px-5 text-center text-white">
+        <div className="mx-auto max-w-4xl">
 
-          {/* MOBILE (clean & minimal) */}
-          <div className="block md:hidden">
-            <h1 className="text-xl font-semibold leading-tight">
-              Explore Sri Lanka
-            </h1>
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#e9cc82] md:text-xs">
+            Airport Transfers · Private Tours · 24/7 Service
+          </p>
 
-            <p className="mt-2 text-sm text-gray-400 leading-relaxed">
-              Private driver tours & airport transfers
-            </p>
-          </div>
+          <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-6xl">
+            Discover Sri Lanka
+            <span className="mt-1 block font-normal text-[#e9cc82]">
+              Your Journey, Our Expertise
+            </span>
+          </h1>
 
-          {/* DESKTOP (full premium text) */}
-          <div className="hidden md:block">
-            <h1 className="text-5xl font-bold leading-tight text-gray-100">
-              Explore Sri Lanka with Your Private Driver
-            </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/85 md:text-lg">
+            Explore the beauty of Sri Lanka with professional private
+            drivers, comfortable vehicles and journeys designed around you.
+          </p>
 
-            <p className="mt-5 text-lg text-gray-300 leading-relaxed">
-              Experience the comfort of luxury travel tailored to your schedule.
-              Reliable, professional drivers for tours, airport transfers, and vehicle rentals.
-            </p>
-          </div>
-
-          {/* Buttons */}
-          <div className="mt-4 md:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center md:justify-start">
+          {/* CTA buttons */}
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
 
             <a
               href={whatsappUrl}
               target="_blank"
-              className="bg-[#7ea4c4] hover:bg-[#6b93b3] text-black px-5 py-2.5 sm:px-7 sm:py-3 rounded-lg shadow-md font-medium text-sm sm:text-base text-center transition"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[#d6b45e] px-8 py-3 text-sm font-semibold text-[#0b1e3a] shadow-lg transition hover:bg-[#e9cc82]"
             >
-              Book on WhatsApp
+              Book Your Journey →
             </a>
 
-            <button className="border border-white/60 px-5 py-2.5 sm:px-7 sm:py-3 rounded-lg text-sm sm:text-base hover:bg-white hover:text-black transition">
-              Airport Pickup
-            </button>
+            <a
+              href="#quick-booking"
+              className="rounded-full border border-white/70 bg-white/10 px-8 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#0b1e3a]"
+            >
+              Plan Your Trip
+            </a>
+
           </div>
 
-          {/* Desktop only */}
-          <div className="mt-6 hidden md:flex gap-6 text-sm text-gray-300">
-            <span>Licensed Drivers</span>
-            <span>24/7 Support</span>
+          {/* Trust indicators */}
+          <div className="mt-8 hidden items-center justify-center gap-8 text-xs text-white/85 md:flex">
+            <span>✓ Professional Drivers</span>
+            <span>✓ Comfortable Vehicles</span>
+            <span>✓ 24/7 Assistance</span>
           </div>
 
         </div>
       </div>
 
-      {/* Desktop Arrows */}
+      {/* Desktop arrows */}
       <button
+        type="button"
         onClick={prevSlide}
-        className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full text-white bg-black/40 hover:bg-black/60 transition"
+        aria-label="Previous image"
+        className="absolute left-5 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/20 text-2xl text-white backdrop-blur-sm transition hover:bg-[#d6b45e] hover:text-[#0b1e3a] md:flex"
       >
         ‹
       </button>
 
       <button
+        type="button"
         onClick={nextSlide}
-        className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full text-white bg-black/40 hover:bg-black/60 transition"
+        aria-label="Next image"
+        className="absolute right-5 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/20 text-2xl text-white backdrop-blur-sm transition hover:bg-[#d6b45e] hover:text-[#0b1e3a] md:flex"
       >
         ›
       </button>
 
-      {/* Dots */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+      {/* Slider indicators */}
+      <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2">
         {images.map((_, i) => (
           <button
             key={i}
+            type="button"
             onClick={() => setIndex(i)}
-            className={`w-2.5 h-2.5 rounded-full transition ${
-              i === index ? "bg-white scale-110" : "bg-white/40"
+            aria-label={`Show slide ${i + 1}`}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              index === i ? "w-7 bg-[#e9cc82]" : "w-2 bg-white/60"
             }`}
           />
         ))}

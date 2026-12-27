@@ -67,3 +67,113 @@ body {
 .animate-fadeIn {
   animation: fadeIn 0.6s ease forwards;
 }
+
+
+/* =========================================
+   ACTIVITIES PAGE ANIMATIONS
+========================================= */
+
+@keyframes activityFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.activity-reveal {
+  animation: activityFadeUp 0.9s ease both;
+}
+
+.activity-reveal-delay {
+  animation: activityFadeUp 0.9s ease 0.18s both;
+}
+
+.activity-card {
+  animation: activityFadeUp 0.65s ease both;
+}
+
+.activity-hero-image {
+  animation: activityHeroZoom 1.4s ease both;
+}
+
+@keyframes activityHeroZoom {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-reveal,
+  .activity-reveal-delay,
+  .activity-card,
+  .activity-hero-image {
+    animation: none !important;
+  }
+
+  .activity-card *,
+  .activity-hero-image {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   PREMIUM ACTIVITIES PAGE
+========================================== */
+
+.activities-premium {
+  scroll-behavior: smooth;
+}
+
+.activities-premium ::selection {
+  background: #d1b16c;
+  color: #172b40;
+}
+
+/* Smooth image rendering */
+.activities-premium img {
+  backface-visibility: hidden;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .activities-premium *,
+  .activities-premium *::before,
+  .activities-premium *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One-Day Transfer Hero Animation */
+
+.transfer-hero-zoom {
+  animation: transferHeroZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes transferHeroZoom {
+  from {
+    background-size: 100% 100%;
+  }
+
+  to {
+    background-size: 110% 110%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transfer-hero-zoom {
+    animation: none;
+  }
+}

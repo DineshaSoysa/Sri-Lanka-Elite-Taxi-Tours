@@ -1,49 +1,61 @@
+
 export default function CTASection() {
   const message =
-    "Hi, I’m interested in booking a private tour in Sri Lanka. Can you share details?";
-  const whatsappUrl = `https://wa.me/94766940563?text=${encodeURIComponent(
+    "Hi, I'm interested in booking a private tour in Sri Lanka. Can you share the details?";
+
+  const whatsappUrl = `https://wa.me/94766310358?text=${encodeURIComponent(
     message
   )}`;
 
   return (
-    <section className="bg-[#0b1e3a] py-20 px-6">
-      <div className="max-w-5xl mx-auto text-center text-white">
+    <section className="relative overflow-hidden bg-[#0b1e3a] px-5 py-16 md:py-20">
+      {/* Decorative accents */}
+      <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full border border-[#d6b45e]/20" />
+      <div className="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full border border-[#d6b45e]/20" />
 
-        {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-semibold leading-tight">
+      <div className="relative z-10 mx-auto max-w-4xl text-center text-white">
+
+        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#e9cc82]">
+          Your Sri Lankan Journey Starts Here
+        </p>
+
+        <h2 className="mt-3 font-serif text-3xl font-bold leading-tight md:text-4xl">
           Ready to Explore Sri Lanka?
         </h2>
 
-        {/* Sub text */}
-        <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
-          Plan your trip with a trusted private driver. Get instant support,
-          flexible itineraries, and the best travel experience across Sri Lanka.
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/75 md:text-base">
+          Plan your trip with a trusted private driver. Enjoy comfortable
+          journeys, flexible itineraries and friendly local assistance
+          throughout your Sri Lankan adventure.
         </p>
 
-        {/* Buttons */}
-        <div className="mt-8 flex justify-center gap-5 flex-wrap">
+        {/* CTA buttons */}
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
 
-          {/* WhatsApp CTA (PRIMARY) */}
           <a
             href={whatsappUrl}
             target="_blank"
-            className="bg-[#7ea4c4] hover:bg-[#6b93b3] text-black px-8 py-4 rounded-xl font-medium shadow-md hover:shadow-lg transition-all duration-300"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#d6b45e] px-8 py-3.5 text-sm font-semibold text-[#0b1e3a] transition hover:bg-[#e9cc82]"
           >
-            Book on WhatsApp
+            Book on WhatsApp →
           </a>
 
-          {/* Secondary CTA */}
           <a
-            href="#plan-trip"
-            className="border border-white px-8 py-4 rounded-xl hover:bg-white hover:text-black transition-all duration-300"
+            href="#quick-booking"
+            className="rounded-full border border-white/50 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b1e3a]"
           >
             Plan Your Trip
           </a>
+
         </div>
 
-        {/* Trust line */}
-        <div className="mt-8 text-sm text-gray-400">
-          ⭐ 4.9 from 7+ reviews • Licensed Drivers • 24/7 Support
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/65">
+          <span>Professional Drivers</span>
+          <span className="text-[#d6b45e]">✦</span>
+          <span>24/7 Support</span>
+          <span className="text-[#d6b45e]">✦</span>
+          <span>Comfortable Vehicles</span>
         </div>
 
       </div>
